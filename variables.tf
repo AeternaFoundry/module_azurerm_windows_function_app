@@ -536,7 +536,7 @@ EOT
         can(regex("^[0-9a-zA-Z-]{1,60}$", v.name))
       )
     ])
-    error_message = "[from validate.WebAppName: must match ^[0-9a-zA-Z-]{1,60}$]"
+    error_message = "may only contain alphanumeric characters and dashes and up to 60 characters in length"
   }
   validation {
     condition = alltrue([
@@ -984,7 +984,7 @@ EOT
         v.auth_settings_v2 == null || (v.auth_settings_v2.login.cookie_expiration_time == null || (can(regex("^([0-9][0-9]):([0-5][0-9]):([0-5][0-9])$", v.auth_settings_v2.login.cookie_expiration_time))))
       )
     ])
-    error_message = "[from validate.TimeInterval: must match ^([0-9][0-9]):([0-5][0-9]):([0-5][0-9])$]"
+    error_message = "must be in the form HH:MM:SS between 00:00:00 and 99:59:59"
   }
   validation {
     condition = alltrue([
@@ -992,7 +992,7 @@ EOT
         v.auth_settings_v2 == null || (v.auth_settings_v2.login.nonce_expiration_time == null || (can(regex("^([0-9][0-9]):([0-5][0-9]):([0-5][0-9])$", v.auth_settings_v2.login.nonce_expiration_time))))
       )
     ])
-    error_message = "[from validate.TimeInterval: must match ^([0-9][0-9]):([0-5][0-9]):([0-5][0-9])$]"
+    error_message = "must be in the form HH:MM:SS between 00:00:00 and 99:59:59"
   }
   validation {
     condition = alltrue([
@@ -1474,6 +1474,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 20 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 18 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
